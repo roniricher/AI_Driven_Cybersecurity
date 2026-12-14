@@ -114,18 +114,18 @@ Trace of `alert-0-137` / `31dfcdf9-8e0f-4ba4-ab41-da193dc93dd5` in Redpanda Cons
 | Verification | Result (`Pass` / `Fail`) | 
 | ----- | ----- | 
 | Same `alert_id` (`alert-0-137`) visible in dashboard | `[To be completed: Pass]` | 
-| `human_decision` changed from `pending` | `[To be completed: Pass]` | 
+| `human_decision` changed from `pending` | `approve` | 
 | Pending-review count updated | `[To be completed: Pass]` | 
-| Decision visible in `human.decisions` topic | `[To be completed: Pass]` | 
-| Justification preserved completely | `[To be completed: Pass]` | 
+| Decision visible in `human.decisions`
+| Justification preserved completely | `approve (increasing monitoring for user alice on db-01). The alert is supported by a high risk score of 80 and a pronounced user-specific fingerprint deviation (z=67.9338) on a file_access event, which the XAI explanation links to the recommended increase_monitoring step. While the signal is strong, it relies on a single evidence item (policy_evidence_count=1) without full file-level or session context, and Meta-AI notes an uncertainty of 0.2. Under the RAI policy, destructive automated actions are blocked and increase_monitoring is permitted without mandatory prior human approval. Increasing monitoring is proportionate because it gathers corroborating evidence with minimal operational disruption while keeping human review authoritative` | 
 
 ### Checkpoint 9 — Research Data Export (`python export_research_data.py`)
 
 | Field | Value (Complete after running export script) | 
 | ----- | ----- | 
-| Exported record count | `[To be completed from terminal output]` | 
-| Export filename | `[To be completed: exports\morpheus_lite_<timestamp>.parquet]` | 
-| Export timestamp | `[To be completed from filename / terminal output]` | 
+| Exported record count | `221` | 
+| Export filename | `morpheus_lite_20261214_115812.parquet` | 
+| Export timestamp | `  12/14/2026   1:58 PM  ` | 
 
 ## 7. Final Reflection Questions (Section 10)
 
@@ -156,29 +156,3 @@ Trace of `alert-0-137` / `31dfcdf9-8e0f-4ba4-ab41-da193dc93dd5` in Redpanda Cons
 7. **What are the risks of automatically executing the recommended action?**
 
    Without governance guardrails and human oversight, automated execution can cause false-positive operational disruptions (locking out legitimate users or interrupting critical services), amplify single-signal errors, and erode accountability when an automated response is wrong.
-
-## 8. Laboratory Completion Checklist
-
-* \[x\] Environment activated & dependencies installed
-
-* \[x\] All tests passed (`pytest`)
-
-* \[x\] Redpanda and Redpanda Console started
-
-* \[x\] Telemetry generator, detector, agent orchestrator, and dashboard started
-
-* \[x\] Cases fetched from Kafka & `alert-0-137` selected
-
-* \[x\] `alert_id` synchronized across the dashboard (`correlation_id`: `31dfcdf9-8e0f-4ba4-ab41-da193dc93dd5`)
-
-* \[ \] Kafka topics traced in Redpanda Console (Checkpoint 7)
-
-* \[x\] Detection evidence, XAI explanation, RAI decision, and Meta-AI review evaluated
-
-* \[ \] Human decision recorded in dashboard & verified in `human.decisions` (Checkpoint 8)
-
-* \[ \] Research data exported via `python export_research_data.py` (Checkpoint 9)
-
-* \[x\] Reflection questions completed
-
-* \[ \] Services shut down (`Ctrl+C` & `docker compose down`)
